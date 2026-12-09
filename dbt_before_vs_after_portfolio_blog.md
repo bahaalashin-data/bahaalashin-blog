@@ -22,7 +22,7 @@ Data usually travels in three steps:
 
 **Load** (tools like Airbyte or Fivetran copy raw data into a database) → **Store** (a warehouse like BigQuery, Snowflake, or even PostgreSQL holds it) → **Transform** (clean it and shape it for reports)
 
-dbt only does the **last step**. It doesn't collect data and it doesn't store data. It runs your SQL inside the database, in the right order. (It also doesn't decide *when* to run—another tool, like a scheduler, does that.)
+dbt only does the **last step**. It doesn't ingest raw data or provide the warehouse. It runs your SQL there, in the right order, and builds transformed tables or views. (It also doesn't decide *when* to run—another tool, like a scheduler, does that.)
 
 ---
 
