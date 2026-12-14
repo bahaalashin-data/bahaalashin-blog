@@ -125,7 +125,7 @@ The connection template (`profiles.yml.example`) reads credentials with `env_var
 
 dbt needs to know where the raw table lives. That's what `sources.yml` is for—and it's also what lets the staging model use `source()` instead of a hardcoded table name:
 
-{% raw %}
+<!-- {% raw %} -->
 ```yaml
 version: 2
 
@@ -137,13 +137,13 @@ sources:
       - name: online_retail_raw
         description: "Raw transactional data from Online Retail II UCI dataset"
 ```
-{% endraw %}
+<!-- {% endraw %} -->
 
 ### Layer 1: Staging (`stg_retail_transactions`)
 
 The staging layer cleans text fields, casts types, calculates the line total, and applies the rules that decide *which rows count as sales*:
 
-{% raw %}
+<!-- {% raw %} -->
 ```sql
 WITH raw_data AS (
     SELECT * FROM {{ source('raw_retail', 'online_retail_raw') }}
@@ -186,7 +186,7 @@ cleaned AS (
 
 SELECT * FROM cleaned
 ```
-{% endraw %}
+<!-- {% endraw %} -->
 
 **The decisions hidden in that `WHERE` clause matter as much as the code.** I removed rows with no customer ID because the customer metrics and cohort analysis need a customer to attach each purchase to. I removed returns, cancelled invoices, and non-positive prices so that revenue means *positive sales lines*. The consequence is that every revenue number in the marts is **gross sales before returns**—not net revenue—and it excludes purchases made without a customer ID. I wrote that into the model descriptions so anyone reading the dashboard knows what the numbers represent.
 
@@ -198,7 +198,7 @@ Coming from a Data Analysis background helped most here: I already knew which me
 
 **`mart_monthly_sales`**—monthly revenue, order volume, active customers, and Average Order Value (AOV) by country:
 
-{% raw %}
+<!-- {% raw %} -->
 ```sql
 WITH transactions AS (
     -- pull the clean data from the staging layer using ref()
@@ -230,7 +230,7 @@ monthly_summary AS (
 SELECT * FROM monthly_summary
 ORDER BY sales_month, total_revenue DESC
 ```
-{% endraw %}
+<!-- {% endraw %} -->
 
 **`mart_customer_metrics`**—one row per customer with gross lifetime value, purchase frequency, recency, a churn flag, and a segment. Two business rules are worth highlighting:
 
@@ -239,7 +239,7 @@ ORDER BY sales_month, total_revenue DESC
 
 Here is the final part of the model:
 
-{% raw %}
+<!-- {% raw %} -->
 ```sql
 SELECT
     *,
@@ -260,7 +260,7 @@ SELECT
 FROM customer_summary
 ORDER BY lifetime_value DESC
 ```
-{% endraw %}
+<!-- {% endraw %} -->
 
 Note that `lifetime_value` here is **the customer's total historical spend**, not a predicted lifetime value. Also, a customer's country comes from their latest transaction, since some customers bought from more than one country.
 
