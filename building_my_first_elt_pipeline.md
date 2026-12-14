@@ -1,12 +1,3 @@
----
-layout: post
-title: "Building My First End-to-End ELT Pipeline Using Python, Supabase, and dbt"
-date: 2026-12-13
-categories: [Data Engineering, Analytics Engineering]
-tags: [Python, dbt, SQL, Supabase, PostgreSQL, ELT, Power BI]
-description: "A practical walkthrough of a cost-effective ELT pipeline for e-commerce retail analytics, built with Python, Supabase, dbt Core, and Power BI."
----
-
 # Building My First End-to-End ELT Pipeline Using Python, Supabase, and dbt
 
 Transitioning from Data Analysis to Data Engineering means shifting your mindset from *answering questions with data* to *building the reliable systems that deliver that data*.
@@ -21,7 +12,7 @@ This post walks through the architecture, the code behind each layer, and the de
 
 I chose **ELT**: load the raw data into the warehouse first, then transform it inside the warehouse with SQL.
 
-![Architecture of the ELT pipeline: Kaggle to Python to Supabase to dbt to Power BI](assets/elt_pipeline_architecture.png)
+![Architecture of the ELT pipeline: Kaggle to Python to Supabase to dbt to Power BI](./images/elt_pipeline_architecture.png)
 
 * **Data source:** the [Online Retail II (UCI) dataset on Kaggle](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci)—**1,067,371** retail transaction rows.
 * **Extract & Load (Python):** a script downloads the dataset through the Kaggle API, cleans the column names, and loads the raw rows into Supabase (`kaggle`, `pandas`, `SQLAlchemy`).
